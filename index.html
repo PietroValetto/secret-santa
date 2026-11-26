@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa Bruxelles</title>
+  <meta name="description" content="Ten friends, one draw, Christmas in Brussels.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Bruxelles · Brussel · 2026</p>
+      <h1>Secret Santa<span>under the Grand-Place tree</span></h1>
+      <p class="lede">Ten friends, one draw, and a lot of speculoos. Sign up with your email, and once everyone's in, you'll get an email saying who you're gifting.</p>
+      <div class="facts" id="facts"></div>
+    </div>
+
+    <div class="garland-wrap">
+      <svg class="garland-wire" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q500 130 1000 10" /></svg>
+      <ul class="garland" id="garland" aria-label="Who has joined"></ul>
+      <p class="counter" id="counter" aria-live="polite">Lighting the lamps…</p>
+    </div>
+
+    <svg class="skyline" id="skyline" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </header>
+
+  <main>
+    <section class="card" id="join-card" aria-labelledby="join-title">
+      <div id="join-view">
+        <h2 id="join-title">Join the draw</h2>
+        <p class="muted">Pick your name, leave your email, and tell your Santa what you'd love.</p>
+        <form id="join-form" novalidate>
+          <fieldset>
+            <legend>Who are you?</legend>
+            <div class="chips" id="name-chips"></div>
+          </fieldset>
+          <label class="field">
+            <span>Your email</span>
+            <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+            <small>Only Santa sees this. It's where your match will arrive.</small>
+          </label>
+          <label class="field">
+            <span>Your wishlist <em>(optional)</em></span>
+            <textarea id="wishlist" rows="4" maxlength="1500" placeholder="A book you've been meaning to read, good Belgian chocolate, a plant that forgives neglect, socks with Tintin on them…"></textarea>
+          </label>
+          <p class="form-error" id="join-error" role="alert"></p>
+          <button class="btn" type="submit" id="join-btn">Count me in 🎄</button>
+        </form>
+      </div>
+
+      <div id="done-view" hidden>
+        <div class="done-badge" aria-hidden="true">🎁</div>
+        <h2 id="done-title">You're in!</h2>
+        <p id="done-text" class="muted"></p>
+        <button class="btn btn-ghost" type="button" id="another-btn">Sign up someone else</button>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Sign up</h3><p>Choose your name and leave your email and a wishlist. Takes a minute.</p></li>
+        <li><span class="num">2</span><h3>Wait for the lamps</h3><p>Every name on the garland lights up as people join. We need all ten.</p></li>
+        <li><span class="num">3</span><h3>Check your inbox</h3><p>The draw happens in secret, and <span class="org-name">Pietro</span> emails you your match and their wishlist.</p></li>
+      </ol>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">House rules</h2>
+      <div class="rule-grid">
+        <article><span class="ico" aria-hidden="true">💶</span><h3 id="budget-title">€30 max</h3><p>Spend less if you like. A great gift has nothing to do with the receipt.</p></article>
+        <article><span class="ico" aria-hidden="true">🤫</span><h3>Keep it secret</h3><p>Your email is for your eyes only. No hints, no group-chat clues, no asking around.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="greet">Joyeux Noël · Vrolijk Kerstfeest · Merry Christmas</p>
+  </footer>
+
+  <div class="demo-banner" id="demo-banner" hidden>Demo mode: nothing is saved online until Supabase is connected in <code>config.js</code>.</div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
